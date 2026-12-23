@@ -103,6 +103,8 @@ export const THEMES: Theme[] = [
       { id: 'voy-1', subject: 'ele', text: 'Ver ela se masturbando até o fim, sem tocar.' },
       { id: 'voy-2', subject: 'ela', text: 'Ver ele se masturbando até o fim, sem tocar.' },
       { id: 'voy-3', subject: 'dois', text: 'Assistir pornô juntos e falar o que gostam.' },
+      { id: 'voy-8', subject: 'ela', text: 'Masturbar ele enquanto ele assiste a um pornô escolhido por ela.' },
+      { id: 'voy-9', subject: 'ele', text: 'Masturbar ela enquanto ela assiste a um pornô escolhido por ele.' },
       { id: 'voy-6', subject: 'ela', text: 'Receber massagem de um desconhecido enquanto ele olha.' },
       { id: 'voy-5', subject: 'dois', text: 'Transar de frente para o espelho, olhando.' },
       { id: 'voy-7', subject: 'ela', text: 'Andar num lugar público com uma roupa marcando o corpo, enquanto ele observa de longe.' },
