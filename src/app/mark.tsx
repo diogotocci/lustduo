@@ -1,30 +1,19 @@
-/** The couple mark, the same silhouette as the app icon. */
+/** The flame mark, the same shape as the app icon. The heart is a hole, so the page shows through. */
 export function Mark() {
   return (
     <svg className="mark" viewBox="0 0 512 512" role="img" aria-label="LustDuo">
-      <defs>
-        <path
-          id="mark-face"
-          d="M20 320 L20 270 C22 246 44 232 70 224 C60 206 56 180 60 156 C64 110 96 72 140 70
-             C180 68 206 100 202 138 C200 152 194 160 190 166 C186 172 186 176 190 180 L212 206
-             C202 212 194 214 188 214 C184 220 186 226 192 230 C184 236 180 244 182 252
-             C170 262 150 270 130 276 C100 286 76 300 70 320 Z"
-        />
-        <path
-          id="mark-hair"
-          d="M102 72 C50 98 32 164 42 226 C48 262 58 292 64 320 L124 320
-             C100 280 82 228 84 182 C86 138 98 104 122 84 Z"
-        />
-      </defs>
-      <g fill="currentColor">
-        <g transform="translate(46,104) scale(0.92)">
-          <use href="#mark-face" />
-        </g>
-        <g transform="translate(466,104) scale(-0.92,0.92)">
-          <use href="#mark-hair" />
-          <use href="#mark-face" />
-        </g>
-      </g>
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M250 46 C286 110 292 158 280 196 C300 174 310 146 308 112
+           C348 160 372 206 378 248 C390 240 398 226 402 210
+           C420 248 428 288 428 318 C428 414 351 472 256 472
+           C161 472 84 414 84 318 C84 272 100 228 126 196
+           C130 214 138 228 150 238 C146 168 182 96 250 46 Z
+           M256 414 C227 386 174 357 174 318 C174 294 193 280 215 280
+           C232 280 248 290 256 303 C264 290 280 280 297 280
+           C319 280 338 294 338 318 C338 357 285 386 256 414 Z"
+      />
     </svg>
   );
 }
