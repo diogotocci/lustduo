@@ -50,3 +50,11 @@ export function currentTheme(mine: AnswerSet, theirs: AnswerSet): Theme | null {
 export function revealedThemes(mine: AnswerSet, theirs: AnswerSet): ThemeStatus[] {
   return THEMES.map((theme) => themeStatus(theme, mine, theirs)).filter((status) => status.state === 'revealed');
 }
+
+/** Splits revealed matches into the ones the couple already did and the ones still waiting. */
+export function splitMatches(matches: Card[], completed: Set<string>): { done: Card[]; pending: Card[] } {
+  return {
+    done: matches.filter((card) => completed.has(card.id)),
+    pending: matches.filter((card) => !completed.has(card.id)),
+  };
+}

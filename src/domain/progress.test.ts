@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { THEMES } from '../content/catalog';
-import { currentTheme, emptyAnswers, revealedThemes, themeStatus, type AnswerSet } from './progress';
+import { currentTheme, emptyAnswers, revealedThemes, splitMatches, themeStatus, type AnswerSet } from './progress';
 
 const theme = THEMES[0];
 const ids = theme.cards.map((card) => card.id);
@@ -84,5 +84,27 @@ describe('revealedThemes', () => {
 
     const after = revealedThemes(finished([]), finished([ids[0]]));
     expect(after[0].matches).toEqual([]);
+  });
+});
+
+describe('splitMatches', () => {
+  const cards = THEMES[0].cards.slice(0, 3);
+
+  it('keeps every match pending when nothing was marked', () => {
+    const split = splitMatches(cards, new Set());
+    expect(split.pending).toHaveLength(3);
+    expect(split.done).toHaveLength(0);
+  });
+
+  it('moves a marked card to done and keeps the catalogue order on both sides', () => {
+    const split = splitMatches(cards, new Set([cards[0].id, cards[2].id]));
+    expect(split.done.map((card) => card.id)).toEqual([cards[0].id, cards[2].id]);
+    expect(split.pending.map((card) => card.id)).toEqual([cards[1].id]);
+  });
+
+  it('ignores a marked card that is not among the matches', () => {
+    const split = splitMatches(cards, new Set(['not-a-match-here']));
+    expect(split.pending).toHaveLength(3);
+    expect(split.done).toHaveLength(0);
   });
 });

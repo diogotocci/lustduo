@@ -2,6 +2,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { saveAnswer } from '../server/answers';
+import { markDone, unmarkDone } from '../server/completions';
 import { getViewer, signIn, signOut } from '../server/session';
 
 export async function answerCard(formData: FormData) {
@@ -28,4 +29,17 @@ export async function signInAction(_state: string | null, formData: FormData): P
 export async function signOutAction() {
   await signOut();
   redirect('/login');
+}
+
+export async function toggleDone(formData: FormData) {
+  const viewer = await getViewer();
+  if (!viewer) redirect('/login');
+
+  const cardId = String(formData.get('cardId') ?? '');
+  if (!cardId) return;
+
+  if (formData.get('done') === 'true') await unmarkDone(cardId);
+  else await markDone(cardId, viewer.me.id);
+
+  revalidatePath('/matches');
 }

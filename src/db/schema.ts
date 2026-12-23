@@ -30,3 +30,13 @@ export const answers = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.cardId] })],
 );
+
+// A match that the two of them actually did. Shared, not personal: either account marks it,
+// both see it. One row per card, so unmarking is a delete.
+export const completions = pgTable('completions', {
+  cardId: text('card_id').primaryKey(),
+  completedBy: text('completed_by')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  completedAt: timestamp('completed_at', { withTimezone: true }).notNull().defaultNow(),
+});
