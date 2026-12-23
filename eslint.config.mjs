@@ -22,6 +22,8 @@ export default defineConfig([
     '.claude/**', // mirror of .agents/skills for Claude Code
     'graphify-out/**', // generated knowledge graph
     'scratch/**',
+    '.next/**',
+    'next-env.d.ts',
   ]),
 
   js.configs.recommended,
@@ -43,6 +45,7 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommended],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: {
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
