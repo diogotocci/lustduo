@@ -38,6 +38,7 @@ export const THEMES: Theme[] = [
       { id: 'sens-4', subject: 'ela', text: 'Receber uma massagem com óleo que termina onde ela quiser.' },
       { id: 'sens-5', subject: 'ele', text: 'Ser tocado devagar por vários minutos, sem poder retribuir.' },
       { id: 'sens-6', subject: 'dois', text: 'Passar meia hora só de preliminares, sem penetração.' },
+      { id: 'sens-7', subject: 'ela', text: 'Receber beijo grego.' },
     ],
   },
   {
