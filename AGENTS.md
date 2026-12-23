@@ -37,6 +37,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 - Já fizemos: um match pode ser marcado como realizado. A marcação é do casal, não de cada pessoa: qualquer uma das duas contas marca ou desmarca, e as duas veem o mesmo. Isso não expõe nada, porque um match já é conhecido pelos dois. Os matches feitos continuam listados, depois dos pendentes.
 - Privacidade: nenhuma tela, resposta de servidor ou mensagem pode revelar a decisão individual de uma pessoa, nem o progresso dela dentro do tema. Qualquer mudança nesse comportamento precisa de teste.
 - Estrutura: `src/domain/` regras puras; `src/content/` o catálogo; `src/db/schema.ts` tabelas; `src/server/` acesso ao banco e sessão; `src/app/` telas e server actions; `drizzle/` migrations geradas.
+- Instalação: PWA. Manifest em `src/app/manifest.ts`, ícones em `public/` (o `maskable` tem margem porque o Android recorta num círculo). No iPhone não existe prompt de instalação: a tela de login mostra a dica do Compartilhar do Safari, só no iOS e só fora do modo standalone.
 - Login: usuário e senha, só as duas contas, criadas por script. Não existe cadastro, nem recuperação por e-mail: trocar senha é rodar o script de novo. Sem PIN e sem notificação, por decisão de escopo.
 - Comandos:
   - `pnpm install` — instalar dependências;

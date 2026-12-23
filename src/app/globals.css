@@ -361,3 +361,63 @@ button.mark.on {
   border-color: rgba(138, 107, 116, 0.5);
   color: var(--bone-dim);
 }
+
+/* Login stacks the mark over the form; .middle itself is a row. */
+.stack {
+  width: 100%;
+}
+
+/* The couple mark on the login screen. */
+.mark {
+  width: 96px;
+  height: 96px;
+  display: block;
+  margin: 0 auto 26px;
+  color: var(--brass);
+}
+
+/* Password field with the eye sitting inside it. */
+.pw {
+  position: relative;
+  display: block;
+}
+
+.pw input {
+  padding-right: 52px;
+}
+
+button.eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--bone-dim);
+  cursor: pointer;
+}
+
+button.eye[aria-pressed='true'] {
+  color: var(--brass);
+}
+
+.hint {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--bone-dim);
+  text-align: center;
+}
+
+.hint strong {
+  color: var(--bone);
+  font-weight: 600;
+}
