@@ -16,6 +16,6 @@ export function Nav({ on }: { on: 'tema' | 'matches' }) {
   );
 }
 
-const LABEL: Record<string, string> = { ela: 'Sobre ela', ele: 'Sobre ele', dois: 'Sobre os dois' };
+const LABEL: Record<string, string> = { ela: 'Ela', ele: 'Ele', dois: 'Os dois' };
 
 export const subjectLabel = (subject: string) => LABEL[subject] ?? '';
