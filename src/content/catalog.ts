@@ -41,6 +41,19 @@ export const THEMES: Theme[] = [
     ],
   },
   {
+    slug: 'toques',
+    name: 'Toques e Carícias',
+    cards: [
+      { id: 'toq-1', subject: 'ela', text: 'Ser masturbada só com a mão dele, até gozar, sem penetração.' },
+      { id: 'toq-2', subject: 'ele', text: 'Ser masturbado só com a mão dela, até gozar, sem penetração.' },
+      { id: 'toq-3', subject: 'ela', text: 'Guiar a mão dele mostrando a pressão e o ritmo exatos.' },
+      { id: 'toq-4', subject: 'ele', text: 'Guiar a mão dela mostrando a pressão e o ritmo exatos.' },
+      { id: 'toq-5', subject: 'dois', text: 'Tomar banho juntos só se ensaboando, sem transar.' },
+      { id: 'toq-6', subject: 'ela', text: 'Receber carinho no corpo inteiro por dez minutos, sem ninguém tocar nas partes óbvias.' },
+      { id: 'toq-7', subject: 'dois', text: 'Se tocar ao mesmo tempo, deitados juntos, cada um em si.' },
+    ],
+  },
+  {
     slug: 'oral',
     name: 'Oral',
     cards: [
@@ -56,6 +69,19 @@ export const THEMES: Theme[] = [
     ],
   },
   {
+    slug: 'desejos',
+    name: 'Desejos e Fantasias',
+    cards: [
+      { id: 'des-1', subject: 'dois', text: 'Contar um para o outro a fantasia que nunca foi dita em voz alta.' },
+      { id: 'des-2', subject: 'ela', text: 'Narrar uma fantasia dela em voz alta durante o sexo.' },
+      { id: 'des-3', subject: 'ele', text: 'Narrar uma fantasia dele em voz alta durante o sexo.' },
+      { id: 'des-4', subject: 'ela', text: 'Mandar uma fantasia inteira por escrito para ele ler no meio do dia.' },
+      { id: 'des-5', subject: 'ele', text: 'Mandar uma fantasia inteira por escrito para ela ler no meio do dia.' },
+      { id: 'des-6', subject: 'dois', text: 'Escrever cada um a sua fantasia num papel e trocar, sem comentar na hora.' },
+      { id: 'des-7', subject: 'ela', text: 'Pedir, no meio do sexo, uma coisa que ela nunca pediu antes.' },
+    ],
+  },
+  {
     slug: 'lugares',
     name: 'Lugares',
     cards: [
@@ -66,6 +92,19 @@ export const THEMES: Theme[] = [
       { id: 'lug-9', subject: 'dois', text: 'Transar na casa de outra pessoa, numa visita ou numa festa.' },
       { id: 'lug-10', subject: 'dois', text: 'Transar ao ar livre, sem ninguém por perto.' },
       { id: 'lug-6', subject: 'ele', text: 'Levar ela para um lugar onde nunca transaram e decidir na hora.' },
+    ],
+  },
+  {
+    slug: 'desafios',
+    name: 'Desafios Sensuais',
+    cards: [
+      { id: 'desaf-1', subject: 'dois', text: 'Transar sem dizer uma palavra do começo ao fim.' },
+      { id: 'desaf-2', subject: 'dois', text: 'Transar com a regra de ninguém tirar a roupa toda.' },
+      { id: 'desaf-3', subject: 'ela', text: 'Tirar a roupa devagar para ele, sem ser tocada.' },
+      { id: 'desaf-4', subject: 'ele', text: 'Tirar a roupa devagar para ela, sem ser tocado.' },
+      { id: 'desaf-5', subject: 'dois', text: 'Passar a noite inteira sem penetração.' },
+      { id: 'desaf-6', subject: 'dois', text: 'Trocar quem conduz: quem costuma começar não pode começar.' },
+      { id: 'desaf-7', subject: 'ela', text: 'Ficar parada, sem se mexer, enquanto ele faz o que quiser por dez minutos.' },
     ],
   },
   {
@@ -103,6 +142,8 @@ export const THEMES: Theme[] = [
       { id: 'voy-1', subject: 'ele', text: 'Ver ela se masturbando até o fim, sem tocar.' },
       { id: 'voy-2', subject: 'ela', text: 'Ver ele se masturbando até o fim, sem tocar.' },
       { id: 'voy-3', subject: 'dois', text: 'Assistir pornô juntos e falar o que gostam.' },
+      { id: 'voy-8', subject: 'ela', text: 'Masturbar ele enquanto ele assiste a um pornô escolhido por ela.' },
+      { id: 'voy-9', subject: 'ele', text: 'Masturbar ela enquanto ela assiste a um pornô escolhido por ele.' },
       { id: 'voy-6', subject: 'ela', text: 'Receber massagem de um desconhecido enquanto ele olha.' },
       { id: 'voy-5', subject: 'dois', text: 'Transar de frente para o espelho, olhando.' },
       { id: 'voy-7', subject: 'ela', text: 'Andar num lugar público com uma roupa marcando o corpo, enquanto ele observa de longe.' },
@@ -130,6 +171,19 @@ export const THEMES: Theme[] = [
       { id: 'dom-4', subject: 'ela', text: 'Decidir a hora em que ele pode gozar.' },
       { id: 'dom-5', subject: 'ela', text: 'Obedecer uma regra dele por uma noite inteira.' },
       { id: 'dom-6', subject: 'dois', text: 'Usar tapa, puxão de cabelo ou mão no pescoço, combinado antes.' },
+    ],
+  },
+  {
+    slug: 'escolha-livre',
+    name: 'Escolha Livre',
+    cards: [
+      { id: 'esc-1', subject: 'ela', text: 'Dar a ele uma noite em que ela faz tudo o que ele pedir.' },
+      { id: 'esc-2', subject: 'ele', text: 'Dar a ela uma noite em que ele faz tudo o que ela pedir.' },
+      { id: 'esc-3', subject: 'ela', text: 'Aceitar um pedido dele sem saber qual é, podendo parar a qualquer momento.' },
+      { id: 'esc-4', subject: 'ele', text: 'Aceitar um pedido dela sem saber qual é, podendo parar a qualquer momento.' },
+      { id: 'esc-5', subject: 'dois', text: 'Cada um escreve três coisas, sorteia uma e faz.' },
+      { id: 'esc-6', subject: 'dois', text: 'Deixar o outro escolher um match da lista e não saber qual até a hora.' },
+      { id: 'esc-7', subject: 'dois', text: 'Marcar uma data em que a regra é fazer algo que nunca fizeram.' },
     ],
   },
   {
