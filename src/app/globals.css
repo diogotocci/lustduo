@@ -190,7 +190,6 @@ a:focus-visible {
 
 .scroll {
   flex: 1;
-  overflow: auto;
   padding: 16px 22px 24px;
 }
 
@@ -303,35 +302,37 @@ a:focus-visible {
 }
 
 .nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   display: flex;
-  gap: 18px;
-  padding: 14px 22px;
+  padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(242, 233, 228, 0.1);
-  font-size: 14px;
+  background: rgba(26, 8, 16, 0.94);
+  backdrop-filter: blur(10px);
 }
 
 .nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 0;
   color: var(--bone-dim);
   text-decoration: none;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav a svg {
+  width: 23px;
+  height: 23px;
 }
 
 .nav a.on {
   color: var(--brass);
-}
-
-.nav form {
-  margin-left: auto;
-}
-
-.nav button {
-  appearance: none;
-  background: none;
-  border: 0;
-  color: var(--bone-dim);
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  padding: 0;
 }
 
 /* A match the couple already did: still listed, visibly settled, and sorted after the pending ones. */
@@ -501,12 +502,6 @@ ul.themes span {
   margin-bottom: 26px;
 }
 
-/* Four tabs, thumb reach: the nav is a row of equal cells, not a line of links. */
-.nav a {
-  flex: 1;
-  text-align: center;
-}
-
 .top-link {
   font-size: 14px;
   color: var(--brass);
@@ -538,12 +533,12 @@ ul.sorter {
 
 ul.sorter li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   background: var(--surface);
   border-left: 2px solid var(--brass);
   border-radius: 0 10px 10px 0;
-  padding: 10px 12px;
+  padding: 11px 12px;
   margin-bottom: 6px;
   transition: transform 0.14s ease;
   cursor: grab;
@@ -561,6 +556,7 @@ ul.sorter li.held {
 .grip {
   width: 12px;
   height: 14px;
+  margin-top: 4px;
   flex: 0 0 auto;
   background-image: radial-gradient(circle, var(--bone-dim) 1px, transparent 1px);
   background-size: 5px 5px;
@@ -582,15 +578,14 @@ ul.sorter li.held {
 .sorter .body {
   display: block;
   font-size: 14px;
+  line-height: 1.4;
   color: var(--bone);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 button.totop {
   appearance: none;
   flex: 0 0 auto;
+  align-self: center;
   background: transparent;
   border: 1px solid rgba(201, 162, 39, 0.4);
   color: var(--brass);
