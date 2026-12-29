@@ -1,7 +1,7 @@
 /** The flame mark, the same shape as the app icon. The heart is a hole, so the page shows through. */
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 512 512" role="img" aria-label="LustDuo">
+    <svg className="brand" viewBox="0 0 512 512" role="img" aria-label="LustDuo">
       <path
         fill="currentColor"
         fillRule="evenodd"

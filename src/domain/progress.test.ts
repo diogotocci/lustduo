@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { THEMES } from '../content/catalog';
-import { currentTheme, emptyAnswers, revealedThemes, splitMatches, themeStatus, type AnswerSet } from './progress';
+import { currentTheme, emptyAnswers, orderMatches, revealedThemes, splitMatches, stillDone, themeStatus, type AnswerSet } from './progress';
 
 const theme = THEMES[0];
 const ids = theme.cards.map((card) => card.id);
@@ -106,5 +106,55 @@ describe('splitMatches', () => {
     const split = splitMatches(cards, new Set(['not-a-match-here']));
     expect(split.pending).toHaveLength(3);
     expect(split.done).toHaveLength(0);
+  });
+});
+
+describe('orderMatches', () => {
+  const cards = THEMES[0].cards.slice(0, 3);
+  const [first, second, third] = cards;
+
+  it('keeps the catalogue order when nobody placed anything', () => {
+    expect(orderMatches(cards, new Map()).map((card) => card.id)).toEqual(cards.map((card) => card.id));
+  });
+
+  it('follows the saved positions', () => {
+    const order = new Map([
+      [third.id, 0],
+      [first.id, 1],
+      [second.id, 2],
+    ]);
+    expect(orderMatches(cards, order).map((card) => card.id)).toEqual([third.id, first.id, second.id]);
+  });
+
+  it('puts cards with no position last, still in catalogue order', () => {
+    expect(orderMatches(cards, new Map([[third.id, 0]])).map((card) => card.id)).toEqual([third.id, first.id, second.id]);
+  });
+
+  it('ignores a position for a card that is not in the list', () => {
+    const order = new Map([
+      ['not-a-match-here', 0],
+      [second.id, 1],
+    ]);
+    expect(orderMatches(cards, order).map((card) => card.id)).toEqual([second.id, first.id, third.id]);
+  });
+});
+
+describe('stillDone', () => {
+  it('keeps a done match done when nobody wants it again', () => {
+    const done = stillDone(new Set(['a', 'b']), new Set(), new Set());
+    expect([...done]).toEqual(['a', 'b']);
+  });
+
+  it('keeps it done when only one of them wants it again', () => {
+    expect([...stillDone(new Set(['a']), new Set(['a']), new Set())]).toEqual(['a']);
+    expect([...stillDone(new Set(['a']), new Set(), new Set(['a']))]).toEqual(['a']);
+  });
+
+  it('takes it off the done list when both want it again', () => {
+    expect([...stillDone(new Set(['a', 'b']), new Set(['a']), new Set(['a']))]).toEqual(['b']);
+  });
+
+  it('ignores a wish to repeat a match that was never done', () => {
+    expect([...stillDone(new Set(['a']), new Set(['z']), new Set(['z']))]).toEqual(['a']);
   });
 });
