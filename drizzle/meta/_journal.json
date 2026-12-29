@@ -15,6 +15,13 @@
       "when": 1797996085917,
       "tag": "0001_complex_jane_foster",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798512057130,
+      "tag": "0002_polite_alex_wilder",
+      "breakpoints": true
     }
   ]
 }

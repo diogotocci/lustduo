@@ -346,6 +346,8 @@ a:focus-visible {
 
 button.mark {
   appearance: none;
+  white-space: nowrap;
+  line-height: 1.2;
   background: transparent;
   border: 1px solid rgba(201, 162, 39, 0.45);
   color: var(--brass);
@@ -367,8 +369,8 @@ button.mark.on {
   width: 100%;
 }
 
-/* The couple mark on the login screen. */
-.mark {
+/* The flame on the login screen. Not .mark: the buttons on the matches screen use that class. */
+.brand {
   width: 96px;
   height: 96px;
   display: block;
@@ -420,4 +422,87 @@ button.eye[aria-pressed='true'] {
 .hint strong {
   color: var(--bone);
   font-weight: 600;
+}
+
+/* Matches: a queue each of them arranges, plus the other person's queue, read only. */
+/* Not .row: that class already exists on the theme review screen, with its own padding and rule. */
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.acts form {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.rank {
+  display: inline-block;
+  min-width: 20px;
+  color: var(--brass);
+  font-weight: 700;
+}
+
+button.mark.arrow {
+  width: 44px;
+  padding: 9px 0;
+  font-size: 15px;
+}
+
+button.mark:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+button.mark.again.on {
+  border-color: rgba(201, 162, 39, 0.65);
+  color: var(--brass);
+}
+
+.wants {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--brass);
+}
+
+ol.theirs {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--bone-dim);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+ol.theirs li {
+  margin-bottom: 8px;
+}
+
+ul.themes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.themes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(242, 233, 228, 0.09);
+  font-size: 14.5px;
+}
+
+ul.themes a {
+  color: var(--bone);
+}
+
+ul.themes span {
+  color: var(--bone-dim);
+}
+
+.scroll section {
+  margin-bottom: 26px;
 }

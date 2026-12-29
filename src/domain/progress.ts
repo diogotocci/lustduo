@@ -58,3 +58,22 @@ export function splitMatches(matches: Card[], completed: Set<string>): { done: C
     pending: matches.filter((card) => !completed.has(card.id)),
   };
 }
+
+/**
+ * Sorts matches the way one person arranged them. A card they never placed keeps its catalogue
+ * position, at the end, so a new match appears last instead of jumping into the middle of the queue.
+ */
+export function orderMatches(matches: Card[], order: Map<string, number>): Card[] {
+  return matches
+    .map((card, index) => ({ card, index, position: order.get(card.id) ?? Number.POSITIVE_INFINITY }))
+    .sort((a, b) => a.position - b.position || a.index - b.index)
+    .map((entry) => entry.card);
+}
+
+/**
+ * Which matches count as done. A match both of them marked to do again is not done any more, so it
+ * goes back among the pending. One person wanting it again changes nothing by itself.
+ */
+export function stillDone(completed: Set<string>, wantedByMe: Set<string>, wantedByThem: Set<string>): Set<string> {
+  return new Set([...completed].filter((cardId) => !(wantedByMe.has(cardId) && wantedByThem.has(cardId))));
+}
