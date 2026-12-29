@@ -1,17 +1,20 @@
-import { signOutAction } from './actions';
+export type Tab = 'tema' | 'matches' | 'feitos' | 'mais';
 
-export function Nav({ on }: { on: 'tema' | 'matches' }) {
+const TABS: { tab: Tab; href: string; label: string }[] = [
+  { tab: 'tema', href: '/', label: 'Responder' },
+  { tab: 'matches', href: '/matches', label: 'Matches' },
+  { tab: 'feitos', href: '/feitos', label: 'Feitos' },
+  { tab: 'mais', href: '/mais', label: 'Mais' },
+];
+
+export function Nav({ on }: { on: Tab }) {
   return (
     <nav className="nav">
-      <a href="/" className={on === 'tema' ? 'on' : undefined}>
-        Tema
-      </a>
-      <a href="/matches" className={on === 'matches' ? 'on' : undefined}>
-        Matches
-      </a>
-      <form action={signOutAction}>
-        <button type="submit">Sair</button>
-      </form>
+      {TABS.map(({ tab, href, label }) => (
+        <a key={tab} href={href} className={on === tab ? 'on' : undefined}>
+          {label}
+        </a>
+      ))}
     </nav>
   );
 }
