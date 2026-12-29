@@ -1,17 +1,17 @@
 # Graph Report - lustduo  (2026-12-29)
 
 ## Corpus Check
-- 51 files · ~12,046 words
+- 58 files · ~13,150 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .example 1, .css 1)
 
 ## Summary
-- 297 nodes · 525 edges · 20 communities (15 shown, 5 thin omitted)
+- 322 nodes · 625 edges · 20 communities (15 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e58897e5`
+- Built from commit: `d4919fdd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,16 +36,16 @@
 - board.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `db()` - 20 edges
-2. `Coding Standards` - 20 edges
-3. `compilerOptions` - 16 edges
-4. `getViewer()` - 15 edges
-5. `scripts` - 14 edges
-6. `loadBoard()` - 14 edges
-7. `next` - 11 edges
-8. `subjectLabel()` - 10 edges
-9. `drizzle-orm` - 9 edges
-10. `server-only` - 9 edges
+1. `getViewer()` - 26 edges
+2. `loadBoard()` - 25 edges
+3. `db()` - 20 edges
+4. `Coding Standards` - 20 edges
+5. `Nav()` - 19 edges
+6. `next` - 16 edges
+7. `compilerOptions` - 16 edges
+8. `scripts` - 14 edges
+9. `subjectLabel()` - 13 edges
+10. `drizzle-orm` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `answerCard()` --calls--> `saveAnswer()`  [EXTRACTED]
@@ -69,8 +69,8 @@ Cohesion: 0.06
 Nodes (45): local, require, dependencies, drizzle-orm@^0.45.4, next@16.5.1, postgres@^4.3.0, react@^19.3.1, react-dom@^19.3.1 (+37 more)
 
 ### Community 1 - "matches/page.tsx"
-Cohesion: 0.20
-Nodes (18): nextConfig, next, answerCard(), CataloguePage(), Done(), MatchesPage(), Pending(), THEME_OF (+10 more)
+Cohesion: 0.18
+Nodes (23): nextConfig, next, answerCard(), CataloguePage(), DonePage(), PartnerQueuePage(), MorePage(), CardHead() (+15 more)
 
 ### Community 2 - "Coding Standards"
 Cohesion: 0.10
@@ -89,8 +89,8 @@ Cohesion: 0.15
 Nodes (12): alwaysOnRules(), descriptionOf(), frontMatterOf(), markdownFiles(), rulesDir, skillIndex(), skillsDir, usingSuperpowersFile (+4 more)
 
 ### Community 6 - "session.ts"
-Cohesion: 0.17
-Nodes (25): drizzle-orm, server-only, moveMatch(), signOutAction(), toggleDone(), toggleRepeat(), answers, completions (+17 more)
+Cohesion: 0.15
+Nodes (29): drizzle-orm, server-only, moveToTop(), reorderMatches(), revalidateBoard(), signOutAction(), toggleDone(), toggleRepeat() (+21 more)
 
 ### Community 7 - "updates"
 Cohesion: 0.12
@@ -105,8 +105,8 @@ Cohesion: 0.14
 Nodes (14): scripts, build, db:add-user, db:generate, db:migrate, dev, format, format:check (+6 more)
 
 ### Community 10 - "login/page.tsx"
-Cohesion: 0.38
-Nodes (6): react, signInAction(), Eye(), InstallHint(), LoginPage(), Mark()
+Cohesion: 0.15
+Nodes (12): react, signInAction(), Eye(), InstallHint(), LoginPage(), Mark(), Drag, Sorter() (+4 more)
 
 ### Community 11 - "AGENTS.md — lustduo"
 Cohesion: 0.20
@@ -122,7 +122,7 @@ Nodes (4): display, metadata, ui, viewport
 
 ### Community 19 - "board.ts"
 Cohesion: 0.17
-Nodes (21): Card, Subject, Theme, THEMES, AnswerSet, countAnswered(), hasFinished(), orderMatches() (+13 more)
+Nodes (21): Card, Subject, Theme, THEMES, AnswerSet, countAnswered(), currentTheme(), emptyAnswers() (+13 more)
 
 ## Knowledge Gaps
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -131,15 +131,15 @@ Nodes (21): Card, Subject, Theme, THEMES, AnswerSet, countAnswered(), hasFinishe
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `matches/page.tsx` to `package.json`, `layout.tsx`, `session.ts`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
 - **Why does `drizzle-kit` connect `package.json` to `session-start.mjs`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Should `Coding Standards` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `ci.yml` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `compilerOptions` be split into smaller, more focused modules?**

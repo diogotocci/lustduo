@@ -34,6 +34,11 @@ export async function signOutAction() {
   redirect('/login');
 }
 
+/** A mark changes every screen that reads the board, not only the one it was made on. */
+function revalidateBoard() {
+  for (const path of ['/matches', '/feitos', '/ordenar', '/mais']) revalidatePath(path);
+}
+
 export async function toggleDone(formData: FormData) {
   const viewer = await getViewer();
   if (!viewer) redirect('/login');
@@ -49,7 +54,7 @@ export async function toggleDone(formData: FormData) {
     await clearRepeats(cardId);
   }
 
-  revalidatePath('/matches');
+  revalidateBoard();
 }
 
 export async function toggleRepeat(formData: FormData) {
@@ -62,23 +67,38 @@ export async function toggleRepeat(formData: FormData) {
   if (formData.get('wanted') === 'true') await unmarkRepeat(cardId, viewer.me.id);
   else await markRepeat(cardId, viewer.me.id);
 
-  revalidatePath('/matches');
+  revalidateBoard();
 }
 
-export async function moveMatch(formData: FormData) {
+export async function reorderMatches(cardIds: string[]) {
+  const viewer = await getViewer();
+  if (!viewer) redirect('/login');
+
+  // Trust only ids that really are pending matches: the queue is rebuilt, never patched blindly.
+  const pending = (await loadBoard(viewer)).pending.map((card) => card.id);
+  const allowed = new Set(pending);
+  const seen = new Set<string>();
+  const order: string[] = [];
+  for (const cardId of cardIds) {
+    if (allowed.has(cardId) && !seen.has(cardId)) {
+      seen.add(cardId);
+      order.push(cardId);
+    }
+  }
+  for (const cardId of pending) if (!seen.has(cardId)) order.push(cardId);
+
+  await saveOrder(viewer.me.id, order);
+  revalidateBoard();
+}
+
+export async function moveToTop(formData: FormData) {
   const viewer = await getViewer();
   if (!viewer) redirect('/login');
 
   const cardId = String(formData.get('cardId') ?? '');
-  const up = formData.get('up') === 'true';
-  if (!cardId) return;
+  const pending = (await loadBoard(viewer)).pending.map((card) => card.id);
+  if (!pending.includes(cardId)) return;
 
-  const order = (await loadBoard(viewer)).pending.map((card) => card.id);
-  const from = order.indexOf(cardId);
-  const to = up ? from - 1 : from + 1;
-  if (from < 0 || to < 0 || to >= order.length) return;
-
-  [order[from], order[to]] = [order[to], order[from]];
-  await saveOrder(viewer.me.id, order);
-  revalidatePath('/matches');
+  await saveOrder(viewer.me.id, [cardId, ...pending.filter((id) => id !== cardId)]);
+  revalidateBoard();
 }

@@ -446,12 +446,6 @@ button.eye[aria-pressed='true'] {
   font-weight: 700;
 }
 
-button.mark.arrow {
-  width: 44px;
-  padding: 9px 0;
-  font-size: 15px;
-}
-
 button.mark:disabled {
   opacity: 0.3;
   cursor: default;
@@ -505,4 +499,140 @@ ul.themes span {
 
 .scroll section {
   margin-bottom: 26px;
+}
+
+/* Four tabs, thumb reach: the nav is a row of equal cells, not a line of links. */
+.nav a {
+  flex: 1;
+  text-align: center;
+}
+
+.top-link {
+  font-size: 14px;
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.empty {
+  margin: 0 0 18px;
+  color: var(--bone-dim);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.empty a {
+  color: var(--brass);
+}
+
+.leave {
+  margin-top: 8px;
+}
+
+/* The sorting screen: one line a card, so every row is the same height and a drag is predictable. */
+ul.sorter {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  touch-action: none;
+}
+
+ul.sorter li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border-left: 2px solid var(--brass);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  transition: transform 0.14s ease;
+  cursor: grab;
+  user-select: none;
+}
+
+ul.sorter li.held {
+  cursor: grabbing;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  border-left-color: var(--bone);
+}
+
+.grip {
+  width: 12px;
+  height: 14px;
+  flex: 0 0 auto;
+  background-image: radial-gradient(circle, var(--bone-dim) 1px, transparent 1px);
+  background-size: 5px 5px;
+  opacity: 0.7;
+}
+
+.sorter .line {
+  flex: 1;
+  min-width: 0;
+}
+
+.sorter .head {
+  display: block;
+  font-size: 11.5px;
+  color: var(--brass);
+  letter-spacing: 0.02em;
+}
+
+.sorter .body {
+  display: block;
+  font-size: 14px;
+  color: var(--bone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.totop {
+  appearance: none;
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: var(--brass);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.totop:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Mais and Temas are menus: a row is a whole tap target, with what matters on the right. */
+ul.menu {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+ul.menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 2px;
+  border-bottom: 1px solid rgba(242, 233, 228, 0.09);
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 15.5px;
+}
+
+ul.menu .meta {
+  color: var(--bone-dim);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+ol.theirs .head {
+  display: block;
+  font-size: 11.5px;
+  color: var(--brass);
 }
